@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Lomba SPOTESHA 1.2026 | One Fire One Ganesha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Lapisan Background Dinamis dari BANNER UTAMA.png -->
+    <div class="bg-stadium-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+        <div class="fire-particles" id="fireParticles"></div>
+    </div>
+
+    <!-- MODAL SAMBUTAN AWAL (WELCOME POPUP) -->
+    <div id="welcomeModal" class="modal-backdrop active">
+        <div class="welcome-card animate-pop-in">
+            <div class="welcome-glow"></div>
+            <img src="LOGO UTAMA.png" alt="Logo SPOTESHA 1.2026" class="welcome-logo">
+            <div class="badge-event">14 - 21 DESEMBER 2026</div>
+            <h1 class="welcome-title">SELAMAT DATANG DI <span>SPOTESHA 1.2026</span></h1>
+            <p class="welcome-tagline">"ONE FIRE ONE GANESHA"</p>
+            <div class="welcome-message-box">
+                <i class="fa-solid fa-bullhorn bounce-icon"></i>
+                <p>"Halo! Mohon untuk mengisi daftar absensi lomba dulu ya sebelum mengikuti kegiatan <strong>SPOTESHA</strong>. Pastikan memilih kelas dan cabang lomba sesuai jadwal hari ini!"</p>
+            </div>
+            <button id="btnStartAbsensi" class="btn-fire-primary ripple-btn">
+                <span>ISI ABSENSI SEKARANG</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVBAR ATAS -->
+    <header class="top-navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="LOGO UTAMA.png" alt="Logo Kecil" class="nav-logo">
+                <div class="nav-text">
+                    <span class="nav-title">SPOTESHA <small>1.2026</small></span>
+                    <span class="nav-sub">Berkompetisi Dengan Kebersamaan, Meraih Prestasi Tanpa Perundungan</span>
+                </div>
+            </div>
+            <button id="btnOpenAdminModal" class="btn-admin-trigger ripple-btn">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Panel Admin</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-wrapper">
+
+        <!-- SECTION FORMULIR ABSENSI PESERTA -->
+        <section id="participantSection" class="container">
+            <div class="form-glass-card">
+
+                <!-- Banner Header GForm -->
+                <div class="gform-header-box">
+                    <img src="HEADER GFORM.png" alt="Header SPOTESHA 1.2026" class="gform-banner-img">
+                    <div class="header-bottom-bar"></div>
+                </div>
+
+                <!-- Widget Kalender Otomatis (Terkunci Otomatis untuk Peserta) -->
+                <div class="calendar-status-panel">
+                    <div class="calendar-left">
+                        <div class="calendar-icon-box">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <span class="label-live"><span class="pulse-dot"></span> JADWAL LOMBA OTOMATIS</span>
+                            <h2 id="currentDayDisplay" class="current-day-title">Memuat Hari...</h2>
+                            <p id="currentDateDisplay" class="current-date-sub">Memuat Tanggal & Waktu...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Absensi -->
+                <form id="attendanceForm" class="spotesha-form" novalidate>
+
+                    <!-- STEP 1: PILIHAN KELAS (X-1 s/d XII-10) -->
+                    <div class="form-group">
+                        <label for="kelasSelect" class="form-label">
+                            <span class="step-badge">1</span> Pilih Kelas Peserta <span class="required">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-graduation-cap input-icon"></i>
+                            <select id="kelasSelect" name="kelas" class="form-control custom-select" required>
+                                <option value="" disabled selected>-- Pilih Kelas (X-1 s/d XII-10) --</option>
+                            </select>
+                        </div>
+                        <small class="error-msg" id="errorKelas"></small>
+                    </div>
+
+                    <!-- STEP 2: NAMA LENGKAP (INPUT MANUAL) -->
+                    <div class="form-group">
+                        <label for="namaInput" class="form-label">
+                            <span class="step-badge">2</span> Nama Lengkap Peserta <span class="required">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-user-pen input-icon"></i>
+                            <input
+                                type="text"
+                                id="namaInput"
+                                name="nama"
+                                class="form-control"
+                                placeholder="Ketik nama lengkap kamu di sini..."
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                        <small class="error-msg" id="errorNama"></small>
+                    </div>
+
+                    <!-- STEP 3: PILIHAN LOMBA HARI INI (HANYA BISA PILIH 1 / SINGLE CHOICE) -->
+                    <div class="form-group">
+                        <div class="lomba-label-header">
+                            <label class="form-label">
+                                <span class="step-badge">3</span> Pilih Cabang Lomba Hari Ini <span class="required">*</span>
+                            </label>
+                            <span class="single-choice-badge">
+                                <i class="fa-solid fa-circle-dot"></i> Wajib Pilih 1 (Tidak Boleh Dobel)
+                            </span>
+                        </div>
+
+                        <p class="lomba-helper-text" id="lombaHelperText">
+                            Menampilkan daftar perlombaan yang aktif pada hari ini:
+                        </p>
+
+                        <div id="lombaOptionsGrid" class="lomba-grid"></div>
+                        <small class="error-msg" id="errorLomba"></small>
+                    </div>
+
+                    <!-- TOMBOL SUBMIT -->
+                    <div class="form-actions">
+                        <button type="submit" id="btnSubmitAbsensi" class="btn-submit-fire ripple-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>KIRIM ABSENSI LOMBA</span>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- SECTION PANEL ADMIN -->
+        <section id="adminSection" class="container hidden">
+            <div class="admin-dashboard-card">
+                <div class="admin-header">
+                    <div class="admin-title-group">
+                        <img src="LOGO UTAMA.png" alt="Logo" class="admin-mini-logo">
+                        <div>
+                            <span class="admin-badge">MODE PANITIA / ADMIN</span>
+                            <h2>Rekapitulasi Data Absensi SPOTESHA 1.2026</h2>
+                        </div>
+                    </div>
+                    <button id="btnLogoutAdmin" class="btn-logout ripple-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar Admin
+                    </button>
+                </div>
+
+                <!-- Kontrol Mode Kalender Khusus Admin -->
+                <div class="admin-calendar-control">
+                    <div>
+                        <span class="label-live"><i class="fa-solid fa-calendar-days"></i> PENGATURAN KALENDER LOMBA (KHUSUS ADMIN)</span>
+                        <p class="admin-cal-desc">Gunakan mode ini untuk mengecek atau mensimulasikan daftar lomba pada hari/tanggal tertentu.</p>
+                    </div>
+                    <select id="daySimulator" class="sim-select" title="Atur mode kalender lomba">
+                        <option value="auto">Otomatis (Hari Ini)</option>
+                        <option value="1">Simulasi: Senin</option>
+                        <option value="2">Simulasi: Selasa</option>
+                        <option value="3">Simulasi: Rabu</option>
+                        <option value="4">Simulasi: Kamis</option>
+                        <option value="5">Simulasi: Jumat</option>
+                        <option value="6">Simulasi: Sabtu</option>
+                        <option value="0">Simulasi: Minggu</option>
+                    </select>
+                </div>
+
+                <!-- Statistik Ringkas -->
+                <div class="stats-grid">
+                    <div class="stat-box stat-total">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <span class="stat-label">Total Peserta Hadir</span>
+                            <h3 id="statTotalPeserta">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-box stat-today">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div>
+                            <span class="stat-label">Absensi Hari Ini</span>
+                            <h3 id="statHariIni">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-box stat-lomba">
+                        <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <span class="stat-label">Lomba Terfavorit</span>
+                            <h3 id="statLombaTop">-</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter & Export Data -->
+                <div class="admin-toolbar">
+                    <div class="filter-group">
+                        <input type="text" id="adminSearchInput" class="admin-input" placeholder="Cari nama peserta...">
+                        <select id="adminFilterHari" class="admin-select">
+                            <option value="ALL">Semua Hari</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                            <option value="Minggu">Minggu</option>
+                        </select>
+                        <select id="adminFilterKelas" class="admin-select">
+                            <option value="ALL">Semua Tingkat</option>
+                            <option value="X-">Kelas X</option>
+                            <option value="XI-">Kelas XI</option>
+                            <option value="XII-">Kelas XII</option>
+                        </select>
+                    </div>
+                    <div class="export-group">
+                        <button id="btnExportCSV" class="btn-export-excel ripple-btn">
+                            <i class="fa-solid fa-file-excel"></i> Unduh CSV / Excel
+                        </button>
+                        <button id="btnResetData" class="btn-danger-clear ripple-btn">
+                            <i class="fa-solid fa-trash-can"></i> Hapus Semua
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabel Responden -->
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Waktu & Hari</th>
+                                <th>Kelas</th>
+                                <th>Nama Peserta</th>
+                                <th>Cabang Lomba</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>&copy; 2026 <strong>SPOTESHA 1.2026</strong> - SMA Negeri 1 Banyuwangi | <em>One Fire One Ganesha</em></p>
+    </footer>
+
+    <!-- MODAL LOGIN KODE ADMIN -->
+    <div id="adminLoginModal" class="modal-backdrop">
+        <div class="admin-login-box animate-pop-in">
+            <button class="modal-close-btn" id="closeAdminLogin">&times;</button>
+            <div class="lock-icon-circle">
+                <i class="fa-solid fa-key"></i>
+            </div>
+            <h3>Akses Khusus Panitia</h3>
+            <p>Masukkan Kode Rahasia Admin untuk melihat hasil responden absensi lomba.</p>
+            <form id="adminLoginForm">
+                <input
+                    type="password"
+                    id="adminCodeInput"
+                    class="admin-code-field"
+                    placeholder="Masukkan Kode Admin..."
+                    required
+                >
+                <small class="error-msg text-center" id="adminLoginError"></small>
+                <button type="submit" class="btn-fire-primary full-width ripple-btn">
+                    <i class="fa-solid fa-unlock-keyhole"></i> BUKA DATA RESPONDEN
+                </button>
+            </form>
+            <div class="admin-hint">
+                <small>Kode Default Panitia: <strong>GANESHA2026</strong></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SUKSES ABSENSI -->
+    <div id="successModal" class="modal-backdrop">
+        <div class="success-card animate-pop-in">
+            <div class="success-checkmark">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>ABSENSI BERHASIL!</h2>
+            <p>Data kehadiran lomba kamu telah tercatat di sistem <strong>SPOTESHA 1.2026</strong>.</p>
+            <div class="receipt-box" id="receiptDetails"></div>
+            <button id="btnCloseSuccess" class="btn-fire-primary full-width ripple-btn">
+                Selesai & Kembali
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
