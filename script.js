@@ -28,10 +28,12 @@ let liveAttendanceList = [];
 const JADWAL_PER_TANGGAL = {
     "2026-12-15": {
         labelHari: "Selasa, 15 Desember 2026",
-        tema: "Sprint, Basket 3x3 PaPi & PES 2026 1vs1",
+        tema: "Sprint putra, Sprint putri, Basket 3x3 Putra, Basket 3x3 Putri & PES 2026 1vs1",
         daftarLomba: [
-            { id: "sprint_selasa", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
-            { id: "basket_3x3_papi_selasa", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "sprint_putra_selasa", nama: "Sprint Putra", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "sprint_putri_selasa", nama: "Sprint Putri", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "basket_3x3_putra_selasa", nama: "Basket 3x3 Putra", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putri_selasa", nama: "Basket 3x3 Putri", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_selasa", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" }
         ]
     },
@@ -87,8 +89,10 @@ const JADWAL_LOMBA_HARIAN = {
         namaHari: "Selasa",
         tema: "Sprint, Basket 3x3 PaPi & PES 2026 1vs1",
         daftarLomba: [
-            { id: "sprint_selasa", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
-            { id: "basket_3x3_papi_selasa", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "sprint_putra_selasa", nama: "Sprint putra", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "sprint_putri_selasa", nama: "Sprint putri", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "basket_3x3_putra_selasa", nama: "Basket 3x3 putra", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putri_selasa", nama: "Basket 3x3 putri", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_selasa", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" }
         ]
     },
