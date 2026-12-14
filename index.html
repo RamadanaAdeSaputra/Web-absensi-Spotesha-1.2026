@@ -173,24 +173,57 @@
                     </button>
                 </div>
 
-                <!-- Kontrol Mode Kalender Khusus Admin -->
-                <div class="admin-calendar-control">
+               <!-- Pengaturan Kalender & Input Absensi Khusus Admin -->
+            <div class="admin-calendar-box" style="background: rgba(255, 199, 0, 0.06); border: 1px solid rgba(255, 199, 0, 0.25); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
                     <div>
-                        <span class="label-live"><i class="fa-solid fa-calendar-days"></i> PENGATURAN KALENDER LOMBA (KHUSUS ADMIN)</span>
-                        <p class="admin-cal-desc">Gunakan mode ini untuk mengecek atau mensimulasikan daftar lomba pada hari/tanggal tertentu.</p>
+                        <h3 style="margin:0; font-size:15px; color:#ffc700;">
+                            <i class="fa-solid fa-calendar-days"></i> Kalender Lomba & Input Absensi (Khusus Admin)
+                        </h3>
+                        <p style="margin:4px 0 0; font-size:13px; color:#cbd5e1;">
+                            Pilih hari/tanggal untuk melihat daftar lomba dan menginput absensi peserta langsung ke jadwal tersebut.
+                        </p>
                     </div>
-                    <select id="daySimulator" class="sim-select" title="Atur mode kalender lomba">
+                    <select id="adminDaySimulator" style="padding:10px 14px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); min-width:220px;">
                         <option value="auto">Otomatis (Hari Ini)</option>
-                        <option value="1">Simulasi: Senin</option>
-                        <option value="2">Simulasi: Selasa</option>
-                        <option value="3">Simulasi: Rabu</option>
-                        <option value="4">Simulasi: Kamis</option>
-                        <option value="5">Simulasi: Jumat</option>
-                        <option value="6">Simulasi: Sabtu</option>
-                        <option value="0">Simulasi: Minggu</option>
                     </select>
                 </div>
 
+                <!-- Ringkasan Jadwal Lomba pada Tanggal Terpilih -->
+                <div id="adminSelectedScheduleInfo" style="background:rgba(11,13,19,0.65); border-radius:10px; padding:12px 14px; margin-bottom:16px; border-left:3px solid #ff6b00; font-size:13px; color:#e2e8f0;">
+                    Memuat jadwal lomba...
+                </div>
+
+                <!-- Form Input Absensi Khusus Admin -->
+                <form id="adminQuickAttendanceForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:12px; align-items:end;">
+                    <div>
+                        <label for="adminKelasSelect" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:6px;">Kelas</label>
+                        <select id="adminKelasSelect" style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+                            <option value="">-- Pilih Kelas --</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="adminNamaInput" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:6px;">Nama Peserta</label>
+                        <input type="text" id="adminNamaInput" placeholder="Ketik nama lengkap..." style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+                    </div>
+
+                    <div>
+                        <label for="adminLombaSelect" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:6px;">Cabang Lomba (Hari Terpilih)</label>
+                        <select id="adminLombaSelect" style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+                            <option value="">-- Pilih Lomba --</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="submit" id="btnAdminSubmitAbsensi" class="ripple-btn" style="width:100%; padding:11px 14px; border:none; border-radius:10px; background:linear-gradient(135deg,#d91e2a,#ff6b00); color:#fff; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+                            <i class="fa-solid fa-user-plus"></i> <span>Simpan Absen</span>
+                        </button>
+                    </div>
+                </form>
+                    <div id="adminQuickError" style="color:#ff6b6b; font-size:12.5px; margin-top:8px; min-height:18px;"></div>
+                </div>
+                
                 <!-- Statistik Ringkas -->
                 <div class="stats-grid">
                     <div class="stat-box stat-total">

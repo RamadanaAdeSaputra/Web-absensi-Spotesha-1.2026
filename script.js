@@ -28,42 +28,39 @@ let liveAttendanceList = [];
 const JADWAL_PER_TANGGAL = {
     "2026-12-15": {
         labelHari: "Selasa, 15 Desember 2026",
-        tema: "Sprint, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton",
+        tema: "Sprint, Basket 3x3 PaPi & PES 2026 1vs1",
         daftarLomba: [
             { id: "sprint_selasa", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
             { id: "basket_3x3_papi_selasa", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
-            { id: "pes_2026_1vs1_selasa", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
-            { id: "badminton_ganda_selasa", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "pes_2026_1vs1_selasa", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" }
         ]
     },
     "2026-12-16": {
         labelHari: "Rabu, 16 Desember 2026",
-        tema: "Sprint, Voli Campuran, Badminton & Basket 3x3 PaPi",
+        tema: "Sprint, Voli Campuran & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "sprint_rabu", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
             { id: "voli_campuran_rabu", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "badminton_ganda_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" },
-            { id: "basket_3x3_papi_rabu", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" }
+            { id: "badminton_ganda_campuran_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     "2026-12-17": {
         labelHari: "Kamis, 17 Desember 2026",
-        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton",
+        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_kamis", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
             { id: "basket_3x3_papi_kamis", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_kamis", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
-            { id: "badminton_ganda_kamis", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_kamis", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     "2026-12-18": {
         labelHari: "Jumat, 18 Desember 2026",
-        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton",
+        tema: "Voli Campuran, PES 2026 1vs1 & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_jumat", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "basket_3x3_papi_jumat", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_jumat", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
-            { id: "badminton_ganda_jumat", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_jumat", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     "2026-12-21": {
@@ -88,56 +85,52 @@ const JADWAL_LOMBA_HARIAN = {
     },
     2: {
         namaHari: "Selasa",
-        tema: "Sprint, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton",
+        tema: "Sprint, Basket 3x3 PaPi & PES 2026 1vs1",
         daftarLomba: [
             { id: "sprint_selasa", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
             { id: "basket_3x3_papi_selasa", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
-            { id: "pes_2026_1vs1_selasa", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
-            { id: "badminton_ganda_selasa", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "pes_2026_1vs1_selasa", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" }
         ]
     },
     3: {
         namaHari: "Rabu",
-        tema: "Sprint, Voli Campuran, Badminton & Basket 3x3 PaPi",
+        tema: "Sprint, Voli Campuran & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "sprint_rabu", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
             { id: "voli_campuran_rabu", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "badminton_ganda_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" },
-            { id: "basket_3x3_papi_rabu", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" }
+            { id: "badminton_ganda_campuran_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     4: {
         namaHari: "Kamis",
-        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton",
+        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_kamis", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
             { id: "basket_3x3_papi_kamis", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_kamis", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
-            { id: "badminton_ganda_kamis", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_kamis", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     5: {
         namaHari: "Jumat",
-        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton",
+        tema: "Voli Campuran, PES 2026 1vs1 & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_jumat", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "basket_3x3_papi_jumat", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_jumat", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
-            { id: "badminton_ganda_jumat", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_jumat", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     6: {
         namaHari: "Sabtu",
-        tema: "Lanjutan Pertandingan SPOTESHA 1.2026",
+        tema: "Voli Campuran & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_sabtu", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "basket_3x3_papi_sabtu", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
-            { id: "badminton_ganda_sabtu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_sabtu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
     },
     0: {
         namaHari: "Minggu",
-        tema: "Persiapan & Ekshibisi SPOTESHA 1.2026",
+        tema: "Ganesha Run & Sportsal",
         daftarLomba: [
             { id: "ganesha_run", nama: "Ganesha Run", kategori: "Rute Lari SPOTESHA", ikon: "fa-person-running" },
             { id: "sportsal", nama: "Sportsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
@@ -145,25 +138,28 @@ const JADWAL_LOMBA_HARIAN = {
     }
 };
 
+// Jadwal aktif untuk form peserta (selalu ikut tanggal/hari berjalan)
 let activeDayName = "Senin";
 let activeScheduleLabel = "Senin";
 
-// =========================================================
-// INISIALISASI SAAT HALAMAN DIMUAT
-// =========================================================
+// Jadwal aktif untuk panel admin (bisa dipilih tanggal/harinya untuk lihat lomba & input absensi)
+let adminSelectedDayName = "Senin";
+let adminSelectedScheduleLabel = "Senin";
+
 document.addEventListener("DOMContentLoaded", () => {
     createFireParticles();
     initRippleButtons();
-    populateKelasOptions();
-    populateSimulatorOptions();
+    populateKelasOptions("kelasSelect");
+    populateKelasOptions("adminKelasSelect");
+    populateAdminCalendarOptions();
     updateCalendarAndLomba();
+    updateAdminCalendarView();
     setupEventListeners();
     listenRealtimeFirebase();
 
     setInterval(updateClockOnly, 1000);
 });
 
-// Sinkronisasi Real-Time dengan Firebase Realtime Database
 function listenRealtimeFirebase() {
     db.ref(DB_PATH).on("value", (snapshot) => {
         const val = snapshot.val();
@@ -176,7 +172,6 @@ function listenRealtimeFirebase() {
                     ...val[firebaseKey]
                 });
             });
-            // Urutkan dari yang paling baru masuk
             parsed.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         }
 
@@ -187,10 +182,11 @@ function listenRealtimeFirebase() {
     });
 }
 
-function populateKelasOptions() {
-    const kelasSelect = document.getElementById("kelasSelect");
-    const tingkatList = ["X", "XI", "XII"];
+function populateKelasOptions(selectId) {
+    const kelasSelect = document.getElementById(selectId);
+    if (!kelasSelect) return;
 
+    const tingkatList = ["X", "XI", "XII"];
     tingkatList.forEach(tingkat => {
         const optGroup = document.createElement("optgroup");
         optGroup.label = `--- KELAS ${tingkat} ---`;
@@ -207,8 +203,10 @@ function populateKelasOptions() {
     });
 }
 
-function populateSimulatorOptions() {
-    const simSelect = document.getElementById("daySimulator");
+function populateAdminCalendarOptions() {
+    const simSelect = document.getElementById("adminDaySimulator");
+    if (!simSelect) return;
+
     const tanggalSpesifik = [
         { val: "date:2026-12-15", text: "Selasa (15-12-2026)" },
         { val: "date:2026-12-16", text: "Rabu (16-12-2026)" },
@@ -250,27 +248,18 @@ function resolveScheduleForSelection(simulatorVal) {
         };
     }
 
-    if (simulatorVal === "auto" || !simulatorVal) {
-        const todayISO = formatLocalDateISO(now);
-        if (JADWAL_PER_TANGGAL[todayISO]) {
-            const exact = JADWAL_PER_TANGGAL[todayISO];
-            const dayName = JADWAL_LOMBA_HARIAN[now.getDay()].namaHari;
-            return {
-                dayName,
-                headingText: `${exact.labelHari} — ${exact.tema}`,
-                daftarLomba: exact.daftarLomba
-            };
-        }
-        const dayIdx = now.getDay();
-        const fallback = JADWAL_LOMBA_HARIAN[dayIdx];
+    const todayISO = formatLocalDateISO(now);
+    if (JADWAL_PER_TANGGAL[todayISO]) {
+        const exact = JADWAL_PER_TANGGAL[todayISO];
+        const dayName = JADWAL_LOMBA_HARIAN[now.getDay()].namaHari;
         return {
-            dayName: fallback.namaHari,
-            headingText: `Hari ${fallback.namaHari} — ${fallback.tema}`,
-            daftarLomba: fallback.daftarLomba
+            dayName,
+            headingText: `${exact.labelHari} — ${exact.tema}`,
+            daftarLomba: exact.daftarLomba
         };
     }
 
-    const dayIdx = parseInt(simulatorVal, 10);
+    const dayIdx = now.getDay();
     const fallback = JADWAL_LOMBA_HARIAN[dayIdx];
     return {
         dayName: fallback.namaHari,
@@ -280,8 +269,7 @@ function resolveScheduleForSelection(simulatorVal) {
 }
 
 function updateCalendarAndLomba() {
-    const simulatorVal = document.getElementById("daySimulator").value;
-    const schedule = resolveScheduleForSelection(simulatorVal);
+    const schedule = resolveScheduleForSelection("auto");
 
     activeDayName = schedule.dayName;
     activeScheduleLabel = schedule.headingText;
@@ -315,6 +303,39 @@ function updateCalendarAndLomba() {
     });
 }
 
+function updateAdminCalendarView() {
+    const simSelect = document.getElementById("adminDaySimulator");
+    const infoBox = document.getElementById("adminSelectedScheduleInfo");
+    const lombaSelect = document.getElementById("adminLombaSelect");
+    const errBox = document.getElementById("adminQuickError");
+
+    if (!simSelect || !infoBox || !lombaSelect) return;
+
+    const schedule = resolveScheduleForSelection(simSelect.value);
+    adminSelectedDayName = schedule.dayName;
+    adminSelectedScheduleLabel = schedule.headingText;
+
+    const badgesHTML = schedule.daftarLomba
+        .map(l => `<span style="display:inline-block; background:rgba(255,107,0,0.16); border:1px solid rgba(255,107,0,0.4); color:#ffd166; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; margin:2px 4px 2px 0;">${escapeHTML(l.nama)}</span>`)
+        .join("");
+
+    infoBox.innerHTML = `
+        <div style="margin-bottom:6px;"><strong style="color:#ffc700;">Jadwal Terpilih:</strong> ${escapeHTML(schedule.headingText)}</div>
+        <div><strong style="color:#cbd5e1;">Cabang Lomba (${schedule.daftarLomba.length}):</strong> ${badgesHTML}</div>
+    `;
+
+    lombaSelect.innerHTML = `<option value="">-- Pilih Lomba --</option>`;
+    schedule.daftarLomba.forEach(lomba => {
+        const opt = document.createElement("option");
+        opt.value = lomba.nama;
+        opt.textContent = lomba.nama;
+        lombaSelect.appendChild(opt);
+    });
+
+    if (errBox) errBox.textContent = "";
+    renderAdminTable();
+}
+
 function updateClockOnly() {
     const now = new Date();
     const opsiTanggal = { day: 'numeric', month: 'long', year: 'numeric' };
@@ -330,11 +351,18 @@ function setupEventListeners() {
         document.getElementById("welcomeModal").classList.remove("active");
     });
 
-    document.getElementById("daySimulator").addEventListener("change", () => {
-        updateCalendarAndLomba();
-        document.getElementById("errorLomba").textContent = "";
-        renderAdminTable();
-    });
+    const adminSim = document.getElementById("adminDaySimulator");
+    if (adminSim) {
+        adminSim.addEventListener("change", updateAdminCalendarView);
+    }
+
+    const adminQuickForm = document.getElementById("adminQuickAttendanceForm");
+    if (adminQuickForm) {
+        adminQuickForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            handleAdminQuickSubmit();
+        });
+    }
 
     document.getElementById("attendanceForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -391,6 +419,81 @@ function setupEventListeners() {
     });
 }
 
+async function saveAttendanceEntry(entryData) {
+    await db.ref(DB_PATH).push(entryData);
+}
+
+async function handleAdminQuickSubmit() {
+    const kelasVal = document.getElementById("adminKelasSelect").value.trim();
+    const namaVal = document.getElementById("adminNamaInput").value.trim();
+    const lombaVal = document.getElementById("adminLombaSelect").value.trim();
+    const errBox = document.getElementById("adminQuickError");
+    const btn = document.getElementById("btnAdminSubmitAbsensi");
+
+    errBox.textContent = "";
+
+    if (!kelasVal) {
+        errBox.textContent = "Pilih kelas peserta terlebih dahulu!";
+        return;
+    }
+    if (namaVal.length < 3) {
+        errBox.textContent = "Masukkan nama peserta minimal 3 huruf!";
+        return;
+    }
+    if (!lombaVal) {
+        errBox.textContent = "Pilih cabang lomba pada jadwal hari ini!";
+        return;
+    }
+
+    const isDuplicate = liveAttendanceList.some(item =>
+        item.jadwalLabel === adminSelectedScheduleLabel &&
+        item.kelas === kelasVal &&
+        item.nama.toLowerCase() === namaVal.toLowerCase()
+    );
+
+    if (isDuplicate) {
+        errBox.textContent = `Peserta "${namaVal}" (${kelasVal}) sudah tercatat pada jadwal "${adminSelectedScheduleLabel}"!`;
+        return;
+    }
+
+    const now = new Date();
+    const waktuFormatted = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        " " + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+    const newEntry = {
+        timestamp: Date.now(),
+        hari: adminSelectedDayName,
+        jadwalLabel: adminSelectedScheduleLabel,
+        waktu: waktuFormatted,
+        kelas: kelasVal,
+        nama: namaVal,
+        lomba: lombaVal,
+        inputByAdmin: true
+    };
+
+    try {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>`;
+
+        await saveAttendanceEntry(newEntry);
+
+        document.getElementById("adminNamaInput").value = "";
+        document.getElementById("adminLombaSelect").value = "";
+        errBox.style.color = "#4ade80";
+        errBox.textContent = `Tersimpan: ${namaVal} (${kelasVal}) — ${lombaVal} [${adminSelectedDayName}].`;
+        setTimeout(() => {
+            errBox.style.color = "#ff6b6b";
+            errBox.textContent = "";
+        }, 3500);
+    } catch (error) {
+        errBox.style.color = "#ff6b6b";
+        errBox.textContent = "Gagal menyimpan ke Firebase: " + error.message;
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-user-plus"></i> <span>Simpan Absen</span>`;
+    }
+}
+
 async function handleFormSubmit() {
     const kelasVal = document.getElementById("kelasSelect").value.trim();
     const namaVal = document.getElementById("namaInput").value.trim();
@@ -422,7 +525,6 @@ async function handleFormSubmit() {
 
     const lombaVal = selectedLombaRadio.value;
 
-    // Cek duplikasi di database cloud pada jadwal yang sama
     const isDuplicate = liveAttendanceList.some(item =>
         item.jadwalLabel === activeScheduleLabel &&
         item.kelas === kelasVal &&
@@ -453,7 +555,7 @@ async function handleFormSubmit() {
         submitBtn.disabled = true;
         submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>MENYIMPAN KE SERVER...</span>`;
 
-        await db.ref(DB_PATH).push(newEntry);
+        await saveAttendanceEntry(newEntry);
 
         document.getElementById("receiptDetails").innerHTML = `
             <div><strong>Jadwal:</strong> ${escapeHTML(newEntry.jadwalLabel)}</div>
@@ -475,6 +577,7 @@ async function handleFormSubmit() {
 function openAdminDashboard() {
     document.getElementById("participantSection").classList.add("hidden");
     document.getElementById("adminSection").classList.remove("hidden");
+    updateAdminCalendarView();
     renderAdminTable();
 }
 
@@ -485,8 +588,8 @@ function renderAdminTable() {
     const filterKelas = document.getElementById("adminFilterKelas").value;
 
     document.getElementById("statTotalPeserta").textContent = data.length;
-    const hariIniCount = data.filter(d => d.hari === activeDayName).length;
-    document.getElementById("statHariIni").textContent = `${hariIniCount} (${activeDayName})`;
+    const hariIniCount = data.filter(d => d.hari === adminSelectedDayName).length;
+    document.getElementById("statHariIni").textContent = `${hariIniCount} (${adminSelectedDayName})`;
 
     if (data.length > 0) {
         const counts = {};
@@ -561,7 +664,7 @@ function exportToCSV() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);
-    link.setAttribute("download", `Rekap_Absensi_SPOTESHA_2026_${activeDayName}.csv`);
+    link.setAttribute("download", `Rekap_Absensi_SPOTESHA_2026_${adminSelectedDayName}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
