@@ -1,10 +1,30 @@
 /* =========================================================
-   SPOTESHA 1.2026 - LOGIKA KALENDER OTOMATIS, ABSENSI & ADMIN
+   SPOTESHA 1.2026 - LOGIKA KALENDER OTOMATIS, ABSENSI & FIREBASE
    ========================================================= */
 
-const ADMIN_SECRET_CODE = "GANESHA2026";
-const STORAGE_KEY = "spotesha_2026_absensi_data";
+// 1. KONFIGURASI FIREBASE PROJECT "spotesha-2026"
+const firebaseConfig = {
+    apiKey: "AIzaSyBXQ7kOLO2VuRRJ3n5KYGzkVSbm7aCUceA",
+    authDomain: "spotesha-2026.firebaseapp.com",
+    databaseURL: "https://spotesha-2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "spotesha-2026",
+    storageBucket: "spotesha-2026.firebasestorage.app",
+    messagingSenderId: "768923524322",
+    appId: "1:768923524322:web:a3eba9a4b0502a3d1d12bb",
+    measurementId: "G-BMLCZVTNBL"
+};
 
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const DB_PATH = "spotesha_2026_absensi";
+
+// 2. KONFIGURASI KODE RAHASIA ADMIN
+const ADMIN_SECRET_CODE = "GANESHA2026";
+
+// Cache data real-time dari Firebase
+let liveAttendanceList = [];
+
+// 3. JADWAL LOMBA BERDASARKAN TANGGAL SPESIFIK (14 - 21 DESEMBER 2026)
 const JADWAL_PER_TANGGAL = {
     "2026-12-15": {
         labelHari: "Selasa, 15 Desember 2026",
@@ -56,6 +76,7 @@ const JADWAL_PER_TANGGAL = {
     }
 };
 
+// 4. JADWAL FALLBACK BERDASARKAN NAMA HARI
 const JADWAL_LOMBA_HARIAN = {
     1: {
         namaHari: "Senin",
@@ -127,6 +148,9 @@ const JADWAL_LOMBA_HARIAN = {
 let activeDayName = "Senin";
 let activeScheduleLabel = "Senin";
 
+// =========================================================
+// INISIALISASI SAAT HALAMAN DIMUAT
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
     createFireParticles();
     initRippleButtons();
@@ -134,9 +158,34 @@ document.addEventListener("DOMContentLoaded", () => {
     populateSimulatorOptions();
     updateCalendarAndLomba();
     setupEventListeners();
+    listenRealtimeFirebase();
 
     setInterval(updateClockOnly, 1000);
 });
+
+// Sinkronisasi Real-Time dengan Firebase Realtime Database
+function listenRealtimeFirebase() {
+    db.ref(DB_PATH).on("value", (snapshot) => {
+        const val = snapshot.val();
+        const parsed = [];
+
+        if (val) {
+            Object.keys(val).forEach((firebaseKey) => {
+                parsed.push({
+                    firebaseKey,
+                    ...val[firebaseKey]
+                });
+            });
+            // Urutkan dari yang paling baru masuk
+            parsed.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        liveAttendanceList = parsed;
+        renderAdminTable();
+    }, (error) => {
+        console.error("Gagal membaca data Firebase:", error);
+    });
+}
 
 function populateKelasOptions() {
     const kelasSelect = document.getElementById("kelasSelect");
@@ -331,18 +380,22 @@ function setupEventListeners() {
 
     document.getElementById("btnExportCSV").addEventListener("click", exportToCSV);
 
-    document.getElementById("btnResetData").addEventListener("click", () => {
-        if (confirm("Yakin ingin menghapus SEMUA data responden absensi? Tindakan ini tidak bisa dibatalkan.")) {
-            localStorage.removeItem(STORAGE_KEY);
-            renderAdminTable();
+    document.getElementById("btnResetData").addEventListener("click", async () => {
+        if (confirm("Yakin ingin menghapus SEMUA data responden absensi di Firebase? Tindakan ini tidak bisa dibatalkan.")) {
+            try {
+                await db.ref(DB_PATH).remove();
+            } catch (err) {
+                alert("Gagal menghapus data: " + err.message);
+            }
         }
     });
 }
 
-function handleFormSubmit() {
+async function handleFormSubmit() {
     const kelasVal = document.getElementById("kelasSelect").value.trim();
     const namaVal = document.getElementById("namaInput").value.trim();
     const selectedLombaRadio = document.querySelector('input[name="pilihanLomba"]:checked');
+    const submitBtn = document.getElementById("btnSubmitAbsensi");
 
     document.getElementById("errorKelas").textContent = "";
     document.getElementById("errorNama").textContent = "";
@@ -368,17 +421,17 @@ function handleFormSubmit() {
     if (!isValid) return;
 
     const lombaVal = selectedLombaRadio.value;
-    const existingData = getAttendanceData();
 
-    const isDuplicate = existingData.some(item =>
-        item.hari === activeDayName &&
+    // Cek duplikasi di database cloud pada jadwal yang sama
+    const isDuplicate = liveAttendanceList.some(item =>
+        item.jadwalLabel === activeScheduleLabel &&
         item.kelas === kelasVal &&
         item.nama.toLowerCase() === namaVal.toLowerCase()
     );
 
     if (isDuplicate) {
         document.getElementById("errorLomba").textContent =
-            `Peserta "${namaVal}" dari kelas ${kelasVal} sudah tercatat absen pada hari ${activeDayName}! (Tidak boleh dobel)`;
+            `Peserta "${namaVal}" dari kelas ${kelasVal} sudah tercatat absen pada jadwal ini! (Tidak boleh dobel)`;
         return;
     }
 
@@ -387,7 +440,7 @@ function handleFormSubmit() {
         " " + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
     const newEntry = {
-        id: Date.now(),
+        timestamp: Date.now(),
         hari: activeDayName,
         jadwalLabel: activeScheduleLabel,
         waktu: waktuFormatted,
@@ -396,24 +449,27 @@ function handleFormSubmit() {
         lomba: lombaVal
     };
 
-    existingData.unshift(newEntry);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(existingData));
+    try {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>MENYIMPAN KE SERVER...</span>`;
 
-    document.getElementById("receiptDetails").innerHTML = `
-        <div><strong>Jadwal:</strong> ${escapeHTML(newEntry.jadwalLabel)}</div>
-        <div><strong>Waktu Absen:</strong> ${escapeHTML(newEntry.waktu)} WIB</div>
-        <div><strong>Kelas:</strong> ${escapeHTML(newEntry.kelas)}</div>
-        <div><strong>Nama Peserta:</strong> ${escapeHTML(newEntry.nama)}</div>
-        <div><strong>Cabang Lomba:</strong> <span style="color:#ffc700;font-weight:700;">${escapeHTML(newEntry.lomba)}</span></div>
-    `;
-    document.getElementById("successModal").classList.add("active");
+        await db.ref(DB_PATH).push(newEntry);
 
-    document.getElementById("attendanceForm").reset();
-}
-
-function getAttendanceData() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+        document.getElementById("receiptDetails").innerHTML = `
+            <div><strong>Jadwal:</strong> ${escapeHTML(newEntry.jadwalLabel)}</div>
+            <div><strong>Waktu Absen:</strong> ${escapeHTML(newEntry.waktu)} WIB</div>
+            <div><strong>Kelas:</strong> ${escapeHTML(newEntry.kelas)}</div>
+            <div><strong>Nama Peserta:</strong> ${escapeHTML(newEntry.nama)}</div>
+            <div><strong>Cabang Lomba:</strong> <span style="color:#ffc700;font-weight:700;">${escapeHTML(newEntry.lomba)}</span></div>
+        `;
+        document.getElementById("successModal").classList.add("active");
+        document.getElementById("attendanceForm").reset();
+    } catch (error) {
+        alert("Gagal menyimpan absensi ke database. Pastikan koneksi internet lancar dan aturan Firebase Realtime Database sudah aktif.\nDetail: " + error.message);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>KIRIM ABSENSI LOMBA</span>`;
+    }
 }
 
 function openAdminDashboard() {
@@ -423,7 +479,7 @@ function openAdminDashboard() {
 }
 
 function renderAdminTable() {
-    const data = getAttendanceData();
+    const data = liveAttendanceList;
     const searchKeyword = document.getElementById("adminSearchInput").value.toLowerCase();
     const filterHari = document.getElementById("adminFilterHari").value;
     const filterKelas = document.getElementById("adminFilterKelas").value;
@@ -442,9 +498,9 @@ function renderAdminTable() {
     }
 
     const filtered = data.filter(item => {
-        const matchName = item.nama.toLowerCase().includes(searchKeyword);
+        const matchName = (item.nama || "").toLowerCase().includes(searchKeyword);
         const matchHari = filterHari === "ALL" || item.hari === filterHari;
-        const matchKelas = filterKelas === "ALL" || item.kelas.startsWith(filterKelas);
+        const matchKelas = filterKelas === "ALL" || (item.kelas || "").startsWith(filterKelas);
         return matchName && matchHari && matchKelas;
     });
 
@@ -471,7 +527,7 @@ function renderAdminTable() {
             <td><strong>${escapeHTML(item.nama)}</strong></td>
             <td><span class="badge-lomba">${escapeHTML(item.lomba)}</span></td>
             <td>
-                <button class="btn-delete-row" onclick="deleteSingleRow(${item.id})" title="Hapus baris ini">
+                <button class="btn-delete-row" onclick="deleteSingleRow('${item.firebaseKey}')" title="Hapus baris ini">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </td>
@@ -480,15 +536,17 @@ function renderAdminTable() {
     });
 }
 
-window.deleteSingleRow = function(id) {
-    if (!confirm("Hapus data absensi peserta ini?")) return;
-    const updated = getAttendanceData().filter(item => item.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    renderAdminTable();
+window.deleteSingleRow = async function(firebaseKey) {
+    if (!confirm("Hapus data absensi peserta ini dari Firebase?")) return;
+    try {
+        await db.ref(`${DB_PATH}/${firebaseKey}`).remove();
+    } catch (err) {
+        alert("Gagal menghapus baris: " + err.message);
+    }
 };
 
 function exportToCSV() {
-    const data = getAttendanceData();
+    const data = liveAttendanceList;
     if (data.length === 0) {
         alert("Belum ada data absensi untuk diunduh!");
         return;
@@ -543,7 +601,7 @@ function initRippleButtons() {
 }
 
 function escapeHTML(str) {
-    return str.replace(/[&<>"']/g, match => ({
+    return String(str).replace(/[&<>"']/g, match => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[match]));
 }
