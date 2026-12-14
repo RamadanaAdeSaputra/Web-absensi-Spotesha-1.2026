@@ -65,10 +65,10 @@ const JADWAL_PER_TANGGAL = {
     },
     "2026-12-21": {
         labelHari: "Senin, 21 Desember 2026",
-        tema: "Ganesha Run & Sportsal",
+        tema: "Ganesha Run & Spotsal",
         daftarLomba: [
             { id: "ganesha_run", nama: "Ganesha Run", kategori: "Rute Lari SPOTESHA", ikon: "fa-person-running" },
-            { id: "sportsal", nama: "Sportsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
+            { id: "spotsal", nama: "Spotsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
         ]
     }
 };
@@ -77,10 +77,10 @@ const JADWAL_PER_TANGGAL = {
 const JADWAL_LOMBA_HARIAN = {
     1: {
         namaHari: "Senin",
-        tema: "Ganesha Run & Sportsal",
+        tema: "Ganesha Run & Spotsal",
         daftarLomba: [
             { id: "ganesha_run", nama: "Ganesha Run", kategori: "Rute Lari SPOTESHA", ikon: "fa-person-running" },
-            { id: "sportsal", nama: "Sportsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
+            { id: "spotsal", nama: "Spotsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
         ]
     },
     2: {
@@ -130,10 +130,10 @@ const JADWAL_LOMBA_HARIAN = {
     },
     0: {
         namaHari: "Minggu",
-        tema: "Ganesha Run & Sportsal",
+        tema: "Ganesha Run & Spotsal",
         daftarLomba: [
             { id: "ganesha_run", nama: "Ganesha Run", kategori: "Rute Lari SPOTESHA", ikon: "fa-person-running" },
-            { id: "sportsal", nama: "Sportsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
+            { id: "spotsal", nama: "Spotsal", kategori: "Lapangan Utama", ikon: "fa-futbol" }
         ]
     }
 };
