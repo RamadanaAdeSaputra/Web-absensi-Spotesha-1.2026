@@ -19,7 +19,7 @@ const db = firebase.database();
 const DB_PATH = "spotesha_2026_absensi";
 
 // 2. KONFIGURASI KODE RAHASIA ADMIN
-const ADMIN_SECRET_CODE = "GANESHA2026";
+const ADMIN_SECRET_CODE = "SPOTESHA2580";
 
 // Cache data real-time dari Firebase
 let liveAttendanceList = [];
