@@ -11,13 +11,49 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<!-- Firebase SDK (Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="script.js"></script>
 </body>
 </html>
 <body>
+    <!-- GERBANG KODE AKSES FULLSCREEN (MUNCUL PERTAMA SAAT WEB DIBUKA) -->
+    <div id="accessGateOverlay" class="gate-overlay">
+        <div id="accessGateBox" class="gate-card">
+            <div class="gate-scanline"></div>
+            <div class="gate-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>RESTRICTED ACCESS • SPOTESHA 1.2026</span>
+            </div>
+
+            <div class="gate-lock-icon" id="gateLockIcon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <h3 class="gate-title">Masukkan Kode Akses</h3>
+            <p class="gate-subtitle">Halaman ini khusus untuk akses terverifikasi SMA Negeri 1 Glagah.</p>
+
+            <form id="accessGateForm" class="gate-form" autocomplete="off">
+                <div class="gate-input-wrap">
+                    <input
+                        type="password"
+                        id="accessCodeInput"
+                        class="gate-input"
+                        placeholder="Ketik kode akses khusus..."
+                        required
+                    >
+                    <button type="button" id="toggleGatePass" class="gate-eye-btn" aria-label="Lihat kode">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+
+                <button type="submit" id="btnUnlockGate" class="gate-submit-btn ripple-btn">
+                    <span class="btn-text"><i class="fa-solid fa-key"></i> BUKA AKSES</span>
+                </button>
+            </form>
+
+            <p id="gateFeedback" class="gate-feedback" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <!-- MODAL SAMBUTAN AWAL (WELCOME POPUP) & KONTEN WEB LAINNYA TETAP DI BAWAHNYA -->
 
     <!-- Lapisan Background Dinamis dari BANNER UTAMA.png -->
     <div class="bg-stadium-wrapper">
@@ -44,6 +80,42 @@
             </button>
         </div>
     </div>
+
+    <div id="accessGateBox" class="gate-card">
+    <div class="gate-scanline"></div>
+    <div class="gate-badge">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>RESTRICTED ACCESS • SPOTESHA 1.2026</span>
+    </div>
+
+    <div class="gate-lock-icon" id="gateLockIcon">
+        <i class="fa-solid fa-lock"></i>
+    </div>
+
+    <h3 class="gate-title">Masukkan Kode Akses</h3>
+    <p class="gate-subtitle">Halaman ini khusus untuk akses terverifikasi SMA Negeri 1 Glagah.</p>
+
+    <form id="accessGateForm" class="gate-form" autocomplete="off">
+        <div class="gate-input-wrap">
+            <input
+                type="password"
+                id="accessCodeInput"
+                class="gate-input"
+                placeholder="Ketik kode akses khusus..."
+                required
+            >
+            <button type="button" id="toggleGatePass" class="gate-eye-btn" aria-label="Lihat kode">
+                <i class="fa-solid fa-eye"></i>
+            </button>
+        </div>
+
+        <button type="submit" id="btnUnlockGate" class="gate-submit-btn ripple-btn">
+            <span class="btn-text"><i class="fa-solid fa-key"></i> BUKA AKSES</span>
+        </button>
+    </form>
+
+    <p id="gateFeedback" class="gate-feedback" aria-live="polite"></p>
+</div>
 
     <!-- NAVBAR ATAS -->
     <header class="top-navbar">
@@ -346,6 +418,8 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

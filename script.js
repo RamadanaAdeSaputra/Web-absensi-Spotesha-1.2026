@@ -151,6 +151,7 @@ let adminSelectedDayName = "Senin";
 let adminSelectedScheduleLabel = "Senin";
 
 document.addEventListener("DOMContentLoaded", () => {
+    setupWebAccessGate();
     createFireParticles();
     initRippleButtons();
     populateKelasOptions("kelasSelect");
@@ -705,6 +706,112 @@ function initRippleButtons() {
 
         btn.appendChild(circle);
     });
+}
+
+const WEB_ACCESS_CODE = "ALFIDI";
+const ACCESS_STORAGE_KEY = "spotesha_2026_gate_unlocked";
+
+function unlockWebGate(instant = false) {
+    const form = document.getElementById("accessGateForm");
+    const gateCard = document.getElementById("accessGateBox") || (form ? form.closest("#accessGateBox, .gate-box, .gate-card") : null);
+    const overlay =
+        document.getElementById("accessGateOverlay") ||
+        document.querySelector(".gate-overlay") ||
+        (gateCard ? gateCard.parentElement : null);
+    const lockIcon = document.getElementById("gateLockIcon");
+    const feedback = document.getElementById("gateFeedback");
+
+    if (lockIcon) {
+        lockIcon.classList.add("is-open");
+        lockIcon.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
+    }
+    if (feedback) {
+        feedback.className = "gate-feedback success";
+        feedback.textContent = "Kode valid! Membuka halaman...";
+    }
+
+    const finishUnlock = () => {
+        if (gateCard) {
+            gateCard.classList.add("unlocked");
+            gateCard.classList.add("is-hidden");
+            gateCard.hidden = true;
+            gateCard.style.setProperty("display", "none", "important");
+        }
+        if (overlay && overlay !== document.body && overlay !== document.documentElement) {
+            overlay.classList.add("is-hidden");
+            overlay.hidden = true;
+            overlay.style.setProperty("display", "none", "important");
+            overlay.remove();
+        }
+        document.body.classList.remove("gate-locked");
+        document.body.style.overflow = "";
+    };
+
+    if (instant) {
+        finishUnlock();
+        return;
+    }
+
+    setTimeout(finishUnlock, 550);
+}
+
+function setupWebAccessGate() {
+    const form = document.getElementById("accessGateForm");
+    const input = document.getElementById("accessCodeInput");
+    const toggleBtn = document.getElementById("toggleGatePass");
+    const gateCard = document.getElementById("accessGateBox");
+    const feedback = document.getElementById("gateFeedback");
+    const overlay = document.getElementById("accessGateOverlay");
+
+    if (!form || !input) {
+        console.warn("accessGateForm atau accessCodeInput tidak ditemukan di index.html");
+        return;
+    }
+
+    if (sessionStorage.getItem(ACCESS_STORAGE_KEY) === "true") {
+        unlockWebGate(true);
+        return;
+    }
+
+    document.body.classList.add("gate-locked");
+    if (overlay) overlay.classList.remove("is-hidden");
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+            const isPass = input.type === "password";
+            input.type = isPass ? "text" : "password";
+            toggleBtn.innerHTML = isPass
+                ? '<i class="fa-solid fa-eye-slash"></i>'
+                : '<i class="fa-solid fa-eye"></i>';
+        });
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = input.value.trim();
+
+        if (entered === WEB_ACCESS_CODE) {
+            sessionStorage.setItem(ACCESS_STORAGE_KEY, "true");
+            unlockWebGate(false);
+        } else {
+            if (feedback) {
+                feedback.className = "gate-feedback error";
+                feedback.textContent = "Kode akses salah. Coba periksa kembali.";
+            }
+            if (gateCard) {
+                gateCard.classList.remove("shake");
+                void gateCard.offsetWidth;
+                gateCard.classList.add("shake");
+            }
+            input.select();
+        }
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupWebAccessGate);
+} else {
+    setupWebAccessGate();
 }
 
 function escapeHTML(str) {
