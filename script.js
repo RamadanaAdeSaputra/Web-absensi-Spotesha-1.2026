@@ -39,11 +39,14 @@ const JADWAL_PER_TANGGAL = {
     },
     "2026-12-16": {
         labelHari: "Rabu, 16 Desember 2026",
-        tema: "Sprint, Voli Campuran & Badminton Ganda Campuran",
+        tema: "Sprint putra, Sprint putri, Voli Campuran, Basket 3x3 Putra, Basket 3x3 Putri & Badminton Ganda Campuran",
         daftarLomba: [
-            { id: "sprint_rabu", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "sprint_putra_rabu", nama: "Sprint Putra", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "sprint_putri_rabu", nama: "Sprint Putri", kategori: "Lintasan Lari", ikon: "fa-person-running" },
             { id: "voli_campuran_rabu", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "badminton_ganda_campuran_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" },
+            { id: "basket_3x3_putra_rabu", nama: "Basket 3x3 Putra", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putri_rabu", nama: "Basket 3x3 Putri", kategori: "Lapangan Basket", ikon: "fa-basketball" },
         ]
     },
     "2026-12-17": {
@@ -98,11 +101,14 @@ const JADWAL_LOMBA_HARIAN = {
     },
     3: {
         namaHari: "Rabu",
-        tema: "Sprint, Voli Campuran & Badminton Ganda Campuran",
+        tema: "Sprint putra, Sprint putri, Voli Campuran, Basket 3x3 Putra, Basket 3x3 Putri & Badminton Ganda Campuran",
         daftarLomba: [
-            { id: "sprint_rabu", nama: "Sprint", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "sprint_putra_rabu", nama: "Sprint Putra", kategori: "Lintasan Lari", ikon: "fa-person-running" },
+            { id: "sprint_putri_rabu", nama: "Sprint Putri", kategori: "Lintasan Lari", ikon: "fa-person-running" },
             { id: "voli_campuran_rabu", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "badminton_ganda_campuran_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
+            { id: "badminton_ganda_campuran_rabu", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" },
+            { id: "basket_3x3_putra_rabu", nama: "Basket 3x3 Putra", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putri_rabu", nama: "Basket 3x3 Putri", kategori: "Lapangan Basket", ikon: "fa-basketball" },
         ]
     },
     4: {
@@ -708,7 +714,7 @@ function initRippleButtons() {
     });
 }
 
-const WEB_ACCESS_CODE = "ALFIDI";
+const WEB_ACCESS_CODE = "GANESHA1.26";
 const ACCESS_STORAGE_KEY = "spotesha_2026_gate_unlocked";
 
 function unlockWebGate(instant = false) {
