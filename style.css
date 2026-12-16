@@ -756,6 +756,35 @@ body {
     margin: 8px 0 18px;
 }
 
+.admin-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.admin-input-wrap .admin-code-field {
+    padding-right: 44px;
+}
+
+.admin-eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: transparent;
+    border: 0;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 6px 8px;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.admin-eye-btn:hover {
+    color: var(--trophy-gold);
+}
+
 .admin-code-field {
     width: 100%;
     padding: 14px;
@@ -1192,6 +1221,9 @@ body {
 .gate-eye-btn {
     position: absolute;
     right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
     background: transparent;
     border: 0;
     color: #94a3b8;

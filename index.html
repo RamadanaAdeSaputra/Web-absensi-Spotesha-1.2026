@@ -347,13 +347,18 @@
             <h3>Akses Khusus Panitia</h3>
             <p>Masukkan Kode Rahasia Admin untuk melihat hasil responden absensi lomba.</p>
             <form id="adminLoginForm">
-                <input
-                    type="password"
-                    id="adminCodeInput"
-                    class="admin-code-field"
-                    placeholder="Masukkan Kode Admin..."
-                    required
-                >
+                <div class="admin-input-wrap">
+                    <input
+                        type="password"
+                        id="adminCodeInput"
+                        class="admin-code-field"
+                        placeholder="Masukkan Kode Admin..."
+                        required
+                    >
+                    <button type="button" id="toggleAdminPass" class="admin-eye-btn" aria-label="Lihat kode admin">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
                 <small class="error-msg text-center" id="adminLoginError"></small>
                 <button type="submit" class="btn-fire-primary full-width ripple-btn">
                     <i class="fa-solid fa-unlock-keyhole"></i> BUKA DATA RESPONDEN

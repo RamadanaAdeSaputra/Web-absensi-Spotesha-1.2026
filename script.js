@@ -51,10 +51,11 @@ const JADWAL_PER_TANGGAL = {
     },
     "2026-12-17": {
         labelHari: "Kamis, 17 Desember 2026",
-        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton Ganda Campuran",
+        tema: "Voli Campuran, Basket 3x3 Putra, Basket 3x3 Putri, PES 2026 1vs1 & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_kamis", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "basket_3x3_papi_kamis", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putra_kamis", nama: "Basket 3x3 Putra", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putri_kamis", nama: "Basket 3x3 Putri", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_kamis", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
             { id: "badminton_ganda_campuran_kamis", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
@@ -113,10 +114,11 @@ const JADWAL_LOMBA_HARIAN = {
     },
     4: {
         namaHari: "Kamis",
-        tema: "Voli Campuran, Basket 3x3 PaPi, PES 2026 1vs1 & Badminton Ganda Campuran",
+        tema: "Voli Campuran, Basket 3x3 Putra, Basket 3x3 Putri, PES 2026 1vs1 & Badminton Ganda Campuran",
         daftarLomba: [
             { id: "voli_campuran_kamis", nama: "Voli Campuran", kategori: "Lapangan Voli", ikon: "fa-volleyball" },
-            { id: "basket_3x3_papi_kamis", nama: "Basket 3x3 PaPi", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putra_kamis", nama: "Basket 3x3 Putra", kategori: "Lapangan Basket", ikon: "fa-basketball" },
+            { id: "basket_3x3_putri_kamis", nama: "Basket 3x3 Putri", kategori: "Lapangan Basket", ikon: "fa-basketball" },
             { id: "pes_2026_1vs1_kamis", nama: "PES 2026 1vs1", kategori: "Arena E-Sport", ikon: "fa-gamepad" },
             { id: "badminton_ganda_campuran_kamis", nama: "Badminton Ganda Campuran", kategori: "Lapangan Badminton", ikon: "fa-feather" }
         ]
@@ -167,6 +169,36 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAdminCalendarView();
     setupEventListeners();
     listenRealtimeFirebase();
+
+    // Listener mandiri khusus tombol mata gerbang akses
+    const toggleBtn = document.getElementById("toggleGatePass");
+    const gateInput = document.getElementById("accessCodeInput");
+    if (toggleBtn && gateInput) {
+        toggleBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isPass = gateInput.type === "password";
+            gateInput.type = isPass ? "text" : "password";
+            toggleBtn.innerHTML = isPass
+                ? '<i class="fa-solid fa-eye-slash"></i>'
+                : '<i class="fa-solid fa-eye"></i>';
+        });
+    }
+
+    // Listener mandiri khusus tombol mata modal panitia
+    const toggleAdminBtn = document.getElementById("toggleAdminPass");
+    const adminCodeInput = document.getElementById("adminCodeInput");
+    if (toggleAdminBtn && adminCodeInput) {
+        toggleAdminBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isPass = adminCodeInput.type === "password";
+            adminCodeInput.type = isPass ? "text" : "password";
+            toggleAdminBtn.innerHTML = isPass
+                ? '<i class="fa-solid fa-eye-slash"></i>'
+                : '<i class="fa-solid fa-eye"></i>';
+        });
+    }
 
     setInterval(updateClockOnly, 1000);
 });
@@ -714,7 +746,7 @@ function initRippleButtons() {
     });
 }
 
-const WEB_ACCESS_CODE = "GANESHA1.26";
+const WEB_ACCESS_CODE = "ganesha1";
 const ACCESS_STORAGE_KEY = "spotesha_2026_gate_unlocked";
 
 function unlockWebGate(instant = false) {
@@ -783,7 +815,9 @@ function setupWebAccessGate() {
     if (overlay) overlay.classList.remove("is-hidden");
 
     if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => {
+        toggleBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
             const isPass = input.type === "password";
             input.type = isPass ? "text" : "password";
             toggleBtn.innerHTML = isPass
