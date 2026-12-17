@@ -169,6 +169,9 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAdminCalendarView();
     setupEventListeners();
     listenRealtimeFirebase();
+    populateKelasOptions("targetKelasSelect");
+    setupTargetFeature();
+    listenRealtimeTargets();
 
     // Listener mandiri khusus tombol mata gerbang akses
     const toggleBtn = document.getElementById("toggleGatePass");
@@ -220,6 +223,7 @@ function listenRealtimeFirebase() {
 
         liveAttendanceList = parsed;
         renderAdminTable();
+        renderTargetTable();
     }, (error) => {
         console.error("Gagal membaca data Firebase:", error);
     });
@@ -858,4 +862,283 @@ function escapeHTML(str) {
     return String(str).replace(/[&<>"']/g, match => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[match]));
+}
+
+const TARGET_DB_PATH = "spotesha_2026_target_peserta";
+let liveTargetList = [];
+
+function getAllUniqueLombaNames() {
+    const setNama = new Set();
+
+    if (typeof JADWAL_LOMBA_HARIAN !== "undefined") {
+        Object.values(JADWAL_LOMBA_HARIAN).forEach(h => {
+            (h.daftarLomba || []).forEach(l => setNama.add(l.nama));
+        });
+    }
+    if (typeof JADWAL_PER_TANGGAL !== "undefined") {
+        Object.values(JADWAL_PER_TANGGAL).forEach(t => {
+            (t.daftarLomba || []).forEach(l => setNama.add(l.nama));
+        });
+    }
+
+    return Array.from(setNama);
+}
+
+function populateTargetLombaOptions(selectedHari) {
+    const select = document.getElementById("targetLombaSelect");
+    if (!select) return;
+
+    const currentVal = select.value;
+    let lombaList = [];
+
+    if (typeof JADWAL_LOMBA_HARIAN !== "undefined") {
+        const hariObj = Object.values(JADWAL_LOMBA_HARIAN).find(h => h.namaHari === selectedHari);
+        if (hariObj && Array.isArray(hariObj.daftarLomba)) {
+            lombaList = hariObj.daftarLomba.map(l => l.nama);
+        }
+    }
+
+    if (lombaList.length === 0) {
+        lombaList = getAllUniqueLombaNames();
+    }
+
+    select.innerHTML = `<option value="">-- Pilih Lomba --</option>`;
+    lombaList.forEach(namaLomba => {
+        const opt = document.createElement("option");
+        opt.value = namaLomba;
+        opt.textContent = namaLomba;
+        select.appendChild(opt);
+    });
+
+    if (currentVal && lombaList.includes(currentVal)) {
+        select.value = currentVal;
+    }
+}
+
+function listenRealtimeTargets() {
+    db.ref(TARGET_DB_PATH).on("value", (snapshot) => {
+        const val = snapshot.val();
+        const parsed = [];
+
+        if (val) {
+            Object.keys(val).forEach((key) => {
+                parsed.push({
+                    targetKey: key,
+                    ...val[key]
+                });
+            });
+            parsed.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        }
+
+        liveTargetList = parsed;
+        renderTargetTable();
+    }, (error) => {
+        console.error("Gagal membaca target peserta Firebase:", error);
+    });
+}
+
+function countMatchingAttendance(targetItem) {
+    const tHari = (targetItem.hari || "").trim().toLowerCase();
+    const tKelas = (targetItem.kelas || "").trim().toLowerCase();
+    const tLomba = (targetItem.lomba || "").trim().toLowerCase();
+
+    return liveAttendanceList.filter(att => {
+        const aHari = (att.hari || "").trim().toLowerCase();
+        const aKelas = (att.kelas || "").trim().toLowerCase();
+        const aLomba = (att.lomba || "").trim().toLowerCase();
+        return aHari === tHari && aKelas === tKelas && aLomba === tLomba;
+    }).length;
+}
+
+function renderTargetTable() {
+    const tbody = document.getElementById("adminTargetTableBody");
+    if (!tbody) return;
+
+    const filterHari = document.getElementById("targetFilterHari")?.value || "ALL";
+    const filterStatus = document.getElementById("targetFilterStatus")?.value || "ALL";
+
+    const enriched = liveTargetList.map(item => {
+        const matchCount = countMatchingAttendance(item);
+        return {
+            ...item,
+            matchCount,
+            isDone: matchCount > 0
+        };
+    });
+
+    const filtered = enriched.filter(item => {
+        const okHari = filterHari === "ALL" || item.hari === filterHari;
+        const okStatus =
+            filterStatus === "ALL" ||
+            (filterStatus === "SUDAH" && item.isDone) ||
+            (filterStatus === "BELUM" && !item.isDone);
+        return okHari && okStatus;
+    });
+
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center; padding:22px; color:#94a3b8;">
+                    Belum ada target kelas & lomba pada filter ini.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    filtered.forEach((item, idx) => {
+        const statusBadge = item.isDone
+            ? `<span style="background:rgba(34,197,94,0.18); border:1px solid #22c55e; color:#4ade80; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">Sudah Absen (${item.matchCount}x)</span>`
+            : `<span style="background:rgba(248,113,113,0.16); border:1px solid #ef4444; color:#fca5a5; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">Belum Absen</span>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHTML(item.hari)}</strong></td>
+            <td><span class="badge-kelas">${escapeHTML(item.kelas)}</span></td>
+            <td><span class="badge-lomba">${escapeHTML(item.lomba)}</span></td>
+            <td>${statusBadge}</td>
+            <td>
+                <button type="button" class="btn-delete-row" onclick="deleteTargetRow('${item.targetKey}')" title="Hapus target ini">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+window.deleteTargetRow = async function(targetKey) {
+    if (!confirm("Hapus target kelas & lomba ini?")) return;
+    try {
+        await db.ref(`${TARGET_DB_PATH}/${targetKey}`).remove();
+    } catch (err) {
+        alert("Gagal menghapus target: " + err.message);
+    }
+};
+
+function exportTargetToCSV() {
+    const filterHari = document.getElementById("targetFilterHari")?.value || "ALL";
+    const filterStatus = document.getElementById("targetFilterStatus")?.value || "ALL";
+
+    const rows = liveTargetList
+        .map(item => {
+            const matchCount = countMatchingAttendance(item);
+            return {
+                ...item,
+                matchCount,
+                isDone: matchCount > 0
+            };
+        })
+        .filter(item => {
+            const okHari = filterHari === "ALL" || item.hari === filterHari;
+            const okStatus =
+                filterStatus === "ALL" ||
+                (filterStatus === "SUDAH" && item.isDone) ||
+                (filterStatus === "BELUM" && !item.isDone);
+            return okHari && okStatus;
+        });
+
+    if (rows.length === 0) {
+        alert("Belum ada data target untuk diunduh!");
+        return;
+    }
+
+    let csv = "No,Hari,Kelas,Cabang Lomba,Status Absensi,Jumlah Absen Masuk\n";
+    rows.forEach((item, i) => {
+        const statusText = item.isDone ? "Sudah Absen" : "Belum Absen";
+        csv += `${i + 1},"${item.hari}","${item.kelas}","${String(item.lomba).replace(/"/g, '""')}","${statusText}",${item.matchCount}\n`;
+    });
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", `Target_Absensi_H1_SPOTESHA_2026_${filterHari}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function setupTargetFeature() {
+    const hariSelect = document.getElementById("targetHariSelect");
+    const form = document.getElementById("adminTargetForm");
+    const errBox = document.getElementById("targetFormError");
+    const btn = document.getElementById("btnAddTargetPeserta");
+
+    if (hariSelect) {
+        populateTargetLombaOptions(hariSelect.value);
+        hariSelect.addEventListener("change", () => {
+            populateTargetLombaOptions(hariSelect.value);
+        });
+    }
+
+    document.getElementById("targetFilterHari")?.addEventListener("change", renderTargetTable);
+    document.getElementById("targetFilterStatus")?.addEventListener("change", renderTargetTable);
+    document.getElementById("btnExportTargetCSV")?.addEventListener("click", exportTargetToCSV);
+
+    if (form) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (errBox) {
+                errBox.style.color = "#ff6b6b";
+                errBox.textContent = "";
+            }
+
+            const hariVal = document.getElementById("targetHariSelect")?.value.trim() || "";
+            const kelasVal = document.getElementById("targetKelasSelect")?.value.trim() || "";
+            const lombaVal = document.getElementById("targetLombaSelect")?.value.trim() || "";
+
+            if (!hariVal || !kelasVal || !lombaVal) {
+                if (errBox) errBox.textContent = "Lengkapi Hari, Kelas Target, dan Cabang Lomba terlebih dahulu!";
+                return;
+            }
+
+            const alreadyExists = liveTargetList.some(t =>
+                (t.hari || "").toLowerCase() === hariVal.toLowerCase() &&
+                (t.kelas || "").toLowerCase() === kelasVal.toLowerCase() &&
+                (t.lomba || "").toLowerCase() === lombaVal.toLowerCase()
+            );
+
+            if (alreadyExists) {
+                if (errBox) errBox.textContent = `Target ${kelasVal} — ${lombaVal} pada hari ${hariVal} sudah ada!`;
+                return;
+            }
+
+            try {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>`;
+                }
+
+                await db.ref(TARGET_DB_PATH).push({
+                    hari: hariVal,
+                    kelas: kelasVal,
+                    lomba: lombaVal,
+                    createdAt: Date.now()
+                });
+
+                if (errBox) {
+                    errBox.style.color = "#4ade80";
+                    errBox.textContent = `Target tersimpan: ${kelasVal} — ${lombaVal} (${hariVal}).`;
+                    setTimeout(() => {
+                        errBox.style.color = "#ff6b6b";
+                        errBox.textContent = "";
+                    }, 3000);
+                }
+            } catch (err) {
+                if (errBox) {
+                    errBox.style.color = "#ff6b6b";
+                    errBox.textContent = "Gagal menyimpan target ke Firebase: " + err.message;
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-plus-circle"></i> <span>Tambah Target</span>`;
+                }
+            }
+        });
+    }
 }

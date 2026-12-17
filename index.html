@@ -254,7 +254,94 @@
                 </form>
                     <div id="adminQuickError" style="color:#ff6b6b; font-size:12.5px; margin-top:8px; min-height:18px;"></div>
                 </div>
+                
+                <!-- TARGET PESERTA H-1 (CEK STATUS ABSENSI KELAS + LOMBA) -->
+                <div class="admin-target-box" style="background: rgba(29, 78, 216, 0.08); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+                        <div>
+                            <h3 style="margin:0; font-size:15px; color:#93c5fd;">
+                                <i class="fa-solid fa-clipboard-check"></i> Target Peserta H-1 (Kelas & Cabang Lomba)
+                            </h3>
+                            <p style="margin:4px 0 0; font-size:13px; color:#cbd5e1;">
+                                Tambahkan target kelas & lomba per hari (H-1), lalu pantau otomatis status Sudah Absen / Belum Absen saat registrasi berjalan.
+                            </p>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <select id="targetFilterHari" style="padding:8px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); font-size:12.5px;">
+                                <option value="ALL">Semua Hari</option>
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                                <option value="Sabtu">Sabtu</option>
+                                <option value="Minggu">Minggu</option>
+                            </select>
+                            <select id="targetFilterStatus" style="padding:8px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); font-size:12.5px;">
+                                <option value="ALL">Semua Status</option>
+                                <option value="SUDAH">Sudah Absen</option>
+                                <option value="BELUM">Belum Absen</option>
+                            </select>
+                            <button type="button" id="btnExportTargetCSV" class="ripple-btn" style="padding:8px 14px; border:none; border-radius:10px; background:#16a34a; color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                                <i class="fa-solid fa-file-excel"></i> Unduh Target CSV/Excel
+                            </button>
+                        </div>
+                    </div>
 
+                    <form id="adminTargetForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; align-items:end;">
+                        <div>
+                            <label for="targetHariSelect" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:6px;">Hari Event</label>
+                            <select id="targetHariSelect" style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                                <option value="Sabtu">Sabtu</option>
+                                <option value="Minggu">Minggu</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="targetKelasSelect" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:6px;">Kelas Target</label>
+                            <select id="targetKelasSelect" style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+                                <option value="">-- Pilih Kelas --</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="targetLombaSelect" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:6px;">Cabang Lomba</label>
+                            <select id="targetLombaSelect" style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+                                <option value="">-- Pilih Lomba --</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <button type="submit" id="btnAddTargetPeserta" class="ripple-btn" style="width:100%; padding:11px 14px; border:none; border-radius:10px; background:linear-gradient(135deg,#1d4ed8,#0284c7); color:#fff; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+                                <i class="fa-solid fa-plus-circle"></i> <span>Tambah Target</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="targetFormError" style="color:#ff6b6b; font-size:12.5px; margin-top:8px; min-height:18px;"></div>
+
+                    <div class="table-responsive" style="margin-top:12px;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Hari</th>
+                                    <th>Kelas</th>
+                                    <th>Cabang Lomba</th>
+                                    <th>Status Absensi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTargetTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
                 <!-- Statistik Ringkas -->
                 <div class="stats-grid">
                     <div class="stat-box stat-total">
