@@ -750,7 +750,7 @@ function initRippleButtons() {
     });
 }
 
-const WEB_ACCESS_CODE = "ganesha1";
+const WEB_ACCESS_CODE = "ganesharun1";
 const ACCESS_STORAGE_KEY = "spotesha_2026_gate_unlocked";
 
 function unlockWebGate(instant = false) {
@@ -850,11 +850,6 @@ function setupWebAccessGate() {
             input.select();
         }
     });
-    
-    // Mode bypass sementara: langsung buka akses tanpa menghapus logika di bawah
-    unlockWebGate(true);
-    return;
-}
 
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", setupWebAccessGate);
