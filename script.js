@@ -850,6 +850,7 @@ function setupWebAccessGate() {
             input.select();
         }
     });
+}
 
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", setupWebAccessGate);
