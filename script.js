@@ -850,6 +850,10 @@ function setupWebAccessGate() {
             input.select();
         }
     });
+    
+    // Mode bypass sementara: langsung buka akses tanpa menghapus logika di bawah
+    unlockWebGate(true);
+    return;
 }
 
 if (document.readyState === "loading") {

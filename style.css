@@ -1290,3 +1290,9 @@ body {
 body.gate-locked {
     overflow: hidden;
 }
+
+/* Sembunyikan sementara gate akses selama registrasi individu */
+#accessGateOverlay,
+.gate-overlay {
+    display: none !important;
+}
